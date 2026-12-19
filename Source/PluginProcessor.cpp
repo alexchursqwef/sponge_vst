@@ -135,3 +135,8 @@ void SpongeVoxAudioProcessor::setStateInformation(const void* d,int size)
     if(x && x->hasTagName(parameters.state.getType())) parameters.replaceState(juce::ValueTree::fromXml(*x));
 }
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter(){ return new SpongeVoxAudioProcessor(); }
+juce::AudioProcessorEditor*
+SpongeVoxAudioProcessor::createEditor()
+{
+    return new SpongeVoxAudioProcessorEditor(*this);
+}
