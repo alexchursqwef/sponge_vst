@@ -106,7 +106,7 @@ void SpongeVoxAudioProcessor::processBlock(juce::AudioBuffer<float>& buffer, juc
         rp.wetLevel = space * 0.28f;
         rp.dryLevel = 1.0f;
         reverb.setParameters(rp);
-        reverb.process(ctx)
+        reverb.process(ctx);
     }
     buffer.applyGain(out);
 }
